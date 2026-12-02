@@ -14,22 +14,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quản Lý Tài Khoản - Web MVC</title>
+  <link rel="icon" type="image/svg+xml" href="<%= request.getContextPath() %>/assets/images/favicon.svg">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/css/app-theme.css" rel="stylesheet">
+  <link href="<%= request.getContextPath() %>/assets/css/app-theme.css?v=20261201-21" rel="stylesheet">
 </head>
-<body>
+<body class="admin-accounts-page">
 
   <%@ include file="common/sidebar.jsp" %>
 
   <main class="main-wrapper">
+    <%@ include file="common/admin-topbar.jsp" %>
     <header class="d-flex justify-content-between align-items-center mb-4">
       <div>
+        <div class="page-eyebrow">ADMIN / TÀI KHOẢN</div>
         <h3 class="fw-extrabold mb-0" style="font-weight: 800;">Quản Lý Tài Khoản Người Dùng</h3>
         <p class="text-muted small mb-0">Cấp tài khoản mới cho thành viên, phân quyền (USER/ADMIN) và kiểm soát đăng nhập</p>
       </div>
@@ -106,8 +109,13 @@
 
     <!-- Danh sách tài khoản -->
     <div class="card-dashboard-3d">
-      <div class="p-4 border-bottom">
-        <h5 class="fw-bold text-dark mb-0">Danh Sách Tài Khoản Trong Hệ Thống</h5>
+      <div class="p-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div><h5 class="fw-bold text-dark mb-1">Danh Sách Tài Khoản</h5><small class="text-muted">Quản lý quyền truy cập và trạng thái đăng nhập</small></div>
+        <div class="account-list-filters">
+          <label class="account-search"><i class="bi bi-search"></i><input id="accountSearch" type="search" placeholder="Tìm tên đăng nhập hoặc thành viên..." aria-label="Tìm tài khoản"></label>
+          <select id="accountStateFilter" class="form-select" aria-label="Lọc trạng thái tài khoản"><option value="all">Tất cả trạng thái</option><option value="active">Đang hoạt động</option><option value="locked">Đã khóa</option></select>
+          <select id="accountRoleFilter" class="form-select" aria-label="Lọc quyền tài khoản"><option value="all">Tất cả quyền</option><option value="ADMIN">ADMIN</option><option value="USER">USER</option></select>
+        </div>
       </div>
 
       <div class="table-responsive">
@@ -127,7 +135,7 @@
             <% if (accountList != null && !accountList.isEmpty()) { 
                 for (Account acc : accountList) {
             %>
-              <tr>
+              <tr data-account-role="<%= acc.getRole() %>" data-account-state="<%= acc.isLocked() ? "locked" : "active" %>">
                 <td class="ps-4 fw-bold text-muted"><%= acc.getAccountId() %></td>
                 <td class="fw-bold text-dark"><%= acc.getUsername() %></td>
                 <td class="fw-semibold"><%= acc.getMemberName() != null ? acc.getMemberName() : "-" %></td>
@@ -232,5 +240,26 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const search = document.getElementById('accountSearch');
+      const state = document.getElementById('accountStateFilter');
+      const role = document.getElementById('accountRoleFilter');
+      if (!search || !state || !role) return;
+      const rows = Array.from(document.querySelectorAll('.table-modern tbody tr[data-account-role]'));
+      function filterAccounts() {
+        const keyword = search.value.trim().toLocaleLowerCase('vi');
+        rows.forEach(function (row) {
+          const matchesText = row.innerText.toLocaleLowerCase('vi').includes(keyword);
+          const matchesState = state.value === 'all' || row.dataset.accountState === state.value;
+          const matchesRole = role.value === 'all' || row.dataset.accountRole === role.value;
+          row.hidden = !(matchesText && matchesState && matchesRole);
+        });
+      }
+      search.addEventListener('input', filterAccounts);
+      state.addEventListener('change', filterAccounts);
+      role.addEventListener('change', filterAccounts);
+    }());
+  </script>
 </body>
 </html>

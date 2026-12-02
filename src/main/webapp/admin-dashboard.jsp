@@ -15,22 +15,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bảng Điều Khiển Quản Trị - Web MVC</title>
+  <link rel="icon" type="image/svg+xml" href="<%= request.getContextPath() %>/assets/images/favicon.svg">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/css/app-theme.css" rel="stylesheet">
+  <link href="<%= request.getContextPath() %>/assets/css/app-theme.css?v=20261201-21" rel="stylesheet">
 </head>
 <body>
 
   <%@ include file="common/sidebar.jsp" %>
 
   <main class="main-wrapper">
+    <%@ include file="common/admin-topbar.jsp" %>
     <header class="d-flex justify-content-between align-items-center mb-4">
       <div>
+        <div class="page-eyebrow">ADMIN / TỔNG QUAN</div>
         <h3 class="fw-extrabold mb-0" style="font-weight: 800;">Dashboard Quản Trị Hệ Thống</h3>
         <p class="text-muted small mb-0">Thống kê dữ liệu, cấu hình giới thiệu nhóm và quản lý phân quyền RBAC</p>
       </div>
@@ -52,10 +55,10 @@
       </div>
     <% } %>
 
-    <!-- 3 Thẻ Thống kê 3D sắc màu -->
-    <div class="row g-4 mb-4">
-      <div class="col-md-4">
-        <div class="card-dashboard-3d p-4 bg-primary text-white position-relative overflow-hidden" style="background: linear-gradient(135deg, #1e3a8a, #2563eb) !important;">
+    <!-- Thẻ thống kê sử dụng số liệu từ Controller -->
+    <div class="row g-3 mb-4">
+      <div class="col-sm-6 col-xl-3">
+        <div class="card-dashboard-3d admin-stat-card p-4 bg-primary text-white position-relative overflow-hidden">
           <div class="d-flex justify-content-between align-items-center">
             <div>
               <span class="text-uppercase small fw-bold opacity-75">Tổng Thành Viên</span>
@@ -71,8 +74,8 @@
         </div>
       </div>
 
-      <div class="col-md-4">
-        <div class="card-dashboard-3d p-4 bg-success text-white position-relative overflow-hidden" style="background: linear-gradient(135deg, #065f46, #059669) !important;">
+      <div class="col-sm-6 col-xl-3">
+        <div class="card-dashboard-3d admin-stat-card p-4 bg-success text-white position-relative overflow-hidden">
           <div class="d-flex justify-content-between align-items-center">
             <div>
               <span class="text-uppercase small fw-bold opacity-75">Tài Khoản Đăng Nhập</span>
@@ -88,8 +91,8 @@
         </div>
       </div>
 
-      <div class="col-md-4">
-        <div class="card-dashboard-3d p-4 bg-danger text-white position-relative overflow-hidden" style="background: linear-gradient(135deg, #991b1b, #dc2626) !important;">
+      <div class="col-sm-6 col-xl-3">
+        <div class="card-dashboard-3d admin-stat-card p-4 bg-warning text-white position-relative overflow-hidden">
           <div class="d-flex justify-content-between align-items-center">
             <div>
               <span class="text-uppercase small fw-bold opacity-75">Tài Khoản Bị Khóa</span>
@@ -100,6 +103,18 @@
           <div class="mt-3 pt-3 border-top border-white-50">
             <span class="opacity-75 small">Chặn truy cập do vi phạm / đã xóa</span>
           </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <div class="card-dashboard-3d admin-stat-card p-4 bg-light position-relative overflow-hidden">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <span class="text-uppercase small fw-bold text-secondary">Tài Khoản Hoạt Động</span>
+              <h2 class="fw-extrabold mb-0 mt-1 text-success" style="font-size: 38px; font-weight: 800;"><%= totalAccounts != null && lockedAccounts != null ? Math.max(0, totalAccounts - lockedAccounts) : 0 %></h2>
+            </div>
+            <i class="bi bi-check-circle display-4 text-success opacity-50"></i>
+          </div>
+          <div class="mt-3 pt-3 border-top"><span class="text-secondary small">Tổng tài khoản trừ tài khoản bị khóa</span></div>
         </div>
       </div>
     </div>

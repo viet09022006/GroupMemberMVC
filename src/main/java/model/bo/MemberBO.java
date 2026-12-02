@@ -74,12 +74,12 @@ public class MemberBO {
     }
 
     public boolean updateMemberByAdmin(Member m) {
-        if (m == null || m.getMemberId() <= 0) return false;
+        if (m == null || m.getMemberId() <= 0 || m.getFullName() == null || m.getFullName().trim().isEmpty()) return false;
         return memberDAO.updateMemberByAdmin(m);
     }
 
     public boolean updateMemberByUser(Member m) {
-        if (m == null || m.getMemberId() <= 0) return false;
+        if (m == null || m.getMemberId() <= 0 || m.getFullName() == null || m.getFullName().trim().isEmpty()) return false;
         return memberDAO.updateMemberByUser(m);
     }
 

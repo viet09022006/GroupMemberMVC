@@ -26,14 +26,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= isEdit ? "Chỉnh Sửa Thành Viên" : "Thêm Thành Viên Mới" %> - Web MVC</title>
+  <link rel="icon" type="image/svg+xml" href="<%= request.getContextPath() %>/assets/images/favicon.svg">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/css/app-theme.css" rel="stylesheet">
+  <link href="<%= request.getContextPath() %>/assets/css/app-theme.css?v=20261201-21" rel="stylesheet">
 
   <style>
     .avatar-preview-box {
@@ -41,8 +42,8 @@
       height: 90px;
       border-radius: 50%;
       padding: 3px;
-      background: linear-gradient(135deg, #6366f1, #3b82f6, #ec4899);
-      box-shadow: 0 8px 25px rgba(99,102,241,0.25);
+      background: linear-gradient(135deg, #65B9EB, #168ACB, #075A91);
+      box-shadow: 0 8px 20px rgba(7,90,145,0.16);
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -51,13 +52,15 @@
     }
   </style>
 </head>
-<body>
+<body class="admin-form-page">
 
   <%@ include file="common/sidebar.jsp" %>
 
   <main class="main-wrapper">
+    <%@ include file="common/admin-topbar.jsp" %>
     <header class="d-flex justify-content-between align-items-center mb-4">
       <div>
+        <div class="page-eyebrow">ADMIN / HỒ SƠ THÀNH VIÊN</div>
         <h3 class="fw-extrabold mb-0" style="font-weight: 800;">
           <%= isEdit ? "Chỉnh Sửa Hồ Sơ Thành Viên (Admin)" : "Thêm Hồ Sơ Thành Viên Mới" %>
         </h3>
@@ -84,6 +87,7 @@
         <% } %>
 
         <div class="row g-4">
+          <div class="col-12"><div class="settings-section-title"><i class="bi bi-person-vcard"></i>Thông tin cá nhân và chuyên môn</div></div>
           <!-- Upload ảnh đại diện -->
           <div class="col-12 p-4 rounded-4 border bg-light d-flex flex-wrap align-items-center gap-4">
             <div class="avatar-preview-box shadow" id="previewContainer">
@@ -127,6 +131,7 @@
             <textarea name="bio" class="form-control rounded-4 p-3" rows="3"><%= (m != null && m.getBio() != null) ? m.getBio() : "" %></textarea>
           </div>
 
+          <div class="col-12"><div class="settings-section-title mb-0"><i class="bi bi-shield-lock"></i>Thông tin liên hệ và quyền riêng tư</div></div>
           <!-- 3 Mức hiển thị cho Email -->
           <div class="col-md-6 p-3 rounded-4 bg-light border">
             <label class="form-label fw-bold small text-primary"><i class="bi bi-envelope-fill me-1"></i>Địa chỉ Email</label>
@@ -134,9 +139,9 @@
             
             <label class="form-label small text-secondary fw-semibold mb-1">Chế độ hiển thị Email:</label>
             <select name="emailPrivacy" class="form-select rounded-pill px-3 py-1.5" style="font-size: 13px;">
-              <option value="PUBLIC" <%= "PUBLIC".equalsIgnoreCase(emailPriv) ? "selected" : "" %>>🌐 Công khai (Ai cũng xem được)</option>
-              <option value="MEMBERS" <%= "MEMBERS".equalsIgnoreCase(emailPriv) ? "selected" : "" %>>👥 Thành viên nhóm (Phải đăng nhập)</option>
-              <option value="PRIVATE" <%= "PRIVATE".equalsIgnoreCase(emailPriv) ? "selected" : "" %>>🔒 Riêng tư (Chỉ mình tôi & Admin)</option>
+              <option value="PUBLIC" <%= "PUBLIC".equalsIgnoreCase(emailPriv) ? "selected" : "" %>>Công khai (Ai cũng xem được)</option>
+              <option value="MEMBERS" <%= "MEMBERS".equalsIgnoreCase(emailPriv) ? "selected" : "" %>>Thành viên nhóm (Phải đăng nhập)</option>
+              <option value="PRIVATE" <%= "PRIVATE".equalsIgnoreCase(emailPriv) ? "selected" : "" %>>Riêng tư (Chỉ mình tôi & Admin)</option>
             </select>
           </div>
 
@@ -147,9 +152,9 @@
             
             <label class="form-label small text-secondary fw-semibold mb-1">Chế độ hiển thị Số điện thoại:</label>
             <select name="phonePrivacy" class="form-select rounded-pill px-3 py-1.5" style="font-size: 13px;">
-              <option value="PUBLIC" <%= "PUBLIC".equalsIgnoreCase(phonePriv) ? "selected" : "" %>>🌐 Công khai (Ai cũng xem được)</option>
-              <option value="MEMBERS" <%= "MEMBERS".equalsIgnoreCase(phonePriv) ? "selected" : "" %>>👥 Thành viên nhóm (Phải đăng nhập)</option>
-              <option value="PRIVATE" <%= "PRIVATE".equalsIgnoreCase(phonePriv) ? "selected" : "" %>>🔒 Riêng tư (Chỉ mình tôi & Admin)</option>
+              <option value="PUBLIC" <%= "PUBLIC".equalsIgnoreCase(phonePriv) ? "selected" : "" %>>Công khai (Ai cũng xem được)</option>
+              <option value="MEMBERS" <%= "MEMBERS".equalsIgnoreCase(phonePriv) ? "selected" : "" %>>Thành viên nhóm (Phải đăng nhập)</option>
+              <option value="PRIVATE" <%= "PRIVATE".equalsIgnoreCase(phonePriv) ? "selected" : "" %>>Riêng tư (Chỉ mình tôi & Admin)</option>
             </select>
           </div>
 

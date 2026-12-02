@@ -3,15 +3,15 @@ package controller;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
-import javax.servlet.RequestDispatcher;
-import javax.servlet.ServletException;
-import javax.servlet.annotation.MultipartConfig;
-import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
-import javax.servlet.http.Part;
+import jakarta.servlet.RequestDispatcher;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.MultipartConfig;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.Part;
 import model.bean.Account;
 import model.bean.GroupInfo;
 import model.bean.Member;
@@ -222,8 +222,11 @@ public class AdminMemberServlet extends HttpServlet {
             gi.setGoal(request.getParameter("goal"));
             gi.setField(request.getParameter("field"));
             gi.setProjectDescription(request.getParameter("projectDescription"));
-            groupInfoBO.updateGroupInfo(gi);
-            response.sendRedirect("HomeServlet?msg=info_updated");
+            if (groupInfoBO.updateGroupInfo(gi)) {
+                response.sendRedirect("HomeServlet?msg=info_updated");
+            } else {
+                response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Không thể cập nhật thông tin nhóm. Vui lòng kiểm tra dữ liệu và thử lại.");
+            }
         }
     }
 }

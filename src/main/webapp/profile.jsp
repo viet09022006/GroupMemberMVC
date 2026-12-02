@@ -1,12 +1,9 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ page import="model.bean.Member, model.bean.Account" %>
+<%@ page import="model.bean.Member" %>
 <%
     Member m = (Member) request.getAttribute("member");
     String success = (String) request.getAttribute("successMessage");
     String error = (String) request.getAttribute("errorMessage");
-    Account currentAccount = (session != null) ? (Account) session.getAttribute("userAccount") : null;
-    Member currentMember = (session != null) ? (Member) session.getAttribute("userMember") : null;
-
     String avt = (m != null) ? m.getAvatar() : null;
     String avtUrl = null;
     if (avt != null && !avt.trim().isEmpty() && !"default-avatar.png".equals(avt)) {
@@ -26,65 +23,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cập Nhật Hồ Sơ Cá Nhân - Web MVC</title>
+  <link rel="icon" type="image/svg+xml" href="<%= request.getContextPath() %>/assets/images/favicon.svg">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/css/app-theme.css" rel="stylesheet">
+  <link href="<%= request.getContextPath() %>/assets/css/app-theme.css?v=20261201-21" rel="stylesheet">
 
   <style>
-    .avatar-preview-box {
-      width: 100px;
-      height: 100px;
-      border-radius: 50%;
-      padding: 4px;
-      background: linear-gradient(135deg, #6366f1, #3b82f6, #ec4899);
-      box-shadow: 0 8px 25px rgba(99,102,241,0.25);
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .avatar-preview-box img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid #fff;
-    }
+    .profile-settings-page .avatar-preview-box { width: 100%; max-width: 270px; height: 290px; margin: 0 auto 10px; padding: 0; border-radius: 9px !important; background: #e8f5fc !important; }
+    .profile-settings-page .avatar-preview-box img { width: 100%; height: 100%; border: 0; border-radius: 9px !important; object-fit: cover; }
+    .profile-settings-page #previewContainer > div { border-radius: 9px !important; }
   </style>
 </head>
-<body>
-
-  <%@ include file="common/sidebar.jsp" %>
+<body class="account-page profile-settings-page">
+  <%@ include file="common/navbar.jsp" %>
 
   <main class="main-wrapper">
-    <!-- Topbar -->
-    <header class="d-flex justify-content-between align-items-center mb-4">
+    <header class="mb-4">
       <div>
+        <div class="page-eyebrow">ACCOUNT / SETTINGS</div>
         <h3 class="fw-extrabold mb-0" style="font-weight: 800;">Hồ Sơ Cá Nhân</h3>
         <p class="text-muted small mb-0">Quản lý thông tin hồ sơ và tùy chỉnh quyền riêng tư dữ liệu của bạn</p>
-      </div>
-
-      <div class="d-flex align-items-center gap-3">
-        <% if (currentAccount != null) { %>
-          <div class="dropdown">
-            <button class="btn btn-white bg-white rounded-pill shadow-sm border px-3 py-1.5 d-flex align-items-center gap-2 dropdown-toggle" type="button" data-bs-toggle="dropdown">
-              <span class="badge <%= currentAccount.isAdmin() ? "bg-danger" : "bg-primary" %> rounded-pill px-2" style="font-size: 10px;"><%= currentAccount.getRole() %></span>
-              <span class="fw-bold" style="font-size: 13.5px;"><%= currentMember != null ? currentMember.getFullName() : currentAccount.getUsername() %></span>
-            </button>
-            <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3 mt-2">
-              <li><a class="dropdown-item py-2" href="ProfileServlet"><i class="bi bi-person-circle me-2 text-primary"></i>Hồ sơ cá nhân</a></li>
-              <li><a class="dropdown-item py-2" href="ChangePasswordServlet"><i class="bi bi-key me-2 text-warning"></i>Đổi mật khẩu</a></li>
-              <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item py-2 text-danger" href="LogoutServlet"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
-            </ul>
-          </div>
-        <% } %>
       </div>
     </header>
 
@@ -106,6 +69,7 @@
       <% if (m != null) { %>
       <form action="ProfileServlet" method="POST" enctype="multipart/form-data">
         <div class="row g-4">
+          <div class="col-12"><div class="settings-section-title"><i class="bi bi-person-vcard"></i>Thông tin cá nhân</div></div>
           
           <!-- Khu vực Upload Ảnh Đại Diện Từ Máy Tính -->
           <div class="col-12 p-4 rounded-4 border bg-light d-flex flex-wrap align-items-center gap-4">
@@ -113,8 +77,8 @@
               <% if (avtUrl != null) { %>
                 <img src="<%= avtUrl %>" class="w-100 h-100" style="object-fit: cover;">
               <% } else { %>
-                <div class="w-100 h-100 rounded-circle bg-white d-flex align-items-center justify-content-center text-primary fs-2 fw-bold">
-                  <%= m.getFullName().substring(0, 1) %>
+                <div class="profile-avatar-initial" aria-label="Ảnh chữ cái đầu">
+                  <span><%= m.getFullName() != null && !m.getFullName().trim().isEmpty() ? m.getFullName().trim().substring(0, 1) : "?" %></span>
                 </div>
               <% } %>
             </div>
@@ -153,6 +117,7 @@
             <textarea name="bio" class="form-control rounded-4 p-3" rows="3" placeholder="Chia sẻ đôi nét về kỹ năng, sở trường..."><%= m.getBio() != null ? m.getBio() : "" %></textarea>
           </div>
 
+          <div class="col-12"><div class="settings-section-title mb-0"><i class="bi bi-shield-lock"></i>Quyền riêng tư liên hệ</div></div>
           <!-- 3 Mức hiển thị cho Email -->
           <div class="col-md-6 p-3 rounded-4 bg-light border">
             <label class="form-label fw-bold small text-primary"><i class="bi bi-envelope-fill me-1"></i>Địa chỉ Email</label>
@@ -160,9 +125,9 @@
             
             <label class="form-label small text-secondary fw-semibold mb-1">Chế độ hiển thị Email:</label>
             <select name="emailPrivacy" class="form-select rounded-pill px-3 py-1.5" style="font-size: 13px;">
-              <option value="PUBLIC" <%= "PUBLIC".equalsIgnoreCase(emailPriv) ? "selected" : "" %>>🌐 Công khai (Ai cũng xem được)</option>
-              <option value="MEMBERS" <%= "MEMBERS".equalsIgnoreCase(emailPriv) ? "selected" : "" %>>👥 Thành viên nhóm (Phải đăng nhập)</option>
-              <option value="PRIVATE" <%= "PRIVATE".equalsIgnoreCase(emailPriv) ? "selected" : "" %>>🔒 Riêng tư (Chỉ mình tôi & Admin)</option>
+              <option value="PUBLIC" <%= "PUBLIC".equalsIgnoreCase(emailPriv) ? "selected" : "" %>>Công khai (Ai cũng xem được)</option>
+              <option value="MEMBERS" <%= "MEMBERS".equalsIgnoreCase(emailPriv) ? "selected" : "" %>>Thành viên nhóm (Phải đăng nhập)</option>
+              <option value="PRIVATE" <%= "PRIVATE".equalsIgnoreCase(emailPriv) ? "selected" : "" %>>Riêng tư (Chỉ mình tôi & Admin)</option>
             </select>
           </div>
 
@@ -173,9 +138,9 @@
             
             <label class="form-label small text-secondary fw-semibold mb-1">Chế độ hiển thị Số điện thoại:</label>
             <select name="phonePrivacy" class="form-select rounded-pill px-3 py-1.5" style="font-size: 13px;">
-              <option value="PUBLIC" <%= "PUBLIC".equalsIgnoreCase(phonePriv) ? "selected" : "" %>>🌐 Công khai (Ai cũng xem được)</option>
-              <option value="MEMBERS" <%= "MEMBERS".equalsIgnoreCase(phonePriv) ? "selected" : "" %>>👥 Thành viên nhóm (Phải đăng nhập)</option>
-              <option value="PRIVATE" <%= "PRIVATE".equalsIgnoreCase(phonePriv) ? "selected" : "" %>>🔒 Riêng tư (Chỉ mình tôi & Admin)</option>
+              <option value="PUBLIC" <%= "PUBLIC".equalsIgnoreCase(phonePriv) ? "selected" : "" %>>Công khai (Ai cũng xem được)</option>
+              <option value="MEMBERS" <%= "MEMBERS".equalsIgnoreCase(phonePriv) ? "selected" : "" %>>Thành viên nhóm (Phải đăng nhập)</option>
+              <option value="PRIVATE" <%= "PRIVATE".equalsIgnoreCase(phonePriv) ? "selected" : "" %>>Riêng tư (Chỉ mình tôi & Admin)</option>
             </select>
           </div>
 
@@ -194,13 +159,14 @@
     </div>
   </main>
 
+  <footer class="account-footer"><strong>WEB MVC TEAM</strong><span class="ms-3">Trường Đại học Bách khoa – Đại học Đà Nẵng · Khoa Công nghệ Thông tin</span><span class="float-end">© 2026</span></footer>
   <script>
     function previewAvatar(input) {
       if (input.files && input.files[0]) {
         var reader = new FileReader();
         reader.onload = function(e) {
           var container = document.getElementById('previewContainer');
-          container.innerHTML = '<img src="' + e.target.result + '" class="w-100 h-100" style="object-fit: cover; border-radius: 50%; border: 3px solid #fff;">';
+          container.innerHTML = '<img src="' + e.target.result + '" class="profile-avatar-image" alt="Ảnh đại diện xem trước">';
         };
         reader.readAsDataURL(input.files[0]);
       }

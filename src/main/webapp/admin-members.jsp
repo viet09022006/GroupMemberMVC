@@ -14,22 +14,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quản Lý Thành Viên - Web MVC</title>
+  <link rel="icon" type="image/svg+xml" href="<%= request.getContextPath() %>/assets/images/favicon.svg">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/css/app-theme.css" rel="stylesheet">
+  <link href="<%= request.getContextPath() %>/assets/css/app-theme.css?v=20261201-21" rel="stylesheet">
 </head>
 <body>
 
   <%@ include file="common/sidebar.jsp" %>
 
   <main class="main-wrapper">
+    <%@ include file="common/admin-topbar.jsp" %>
     <header class="d-flex justify-content-between align-items-center mb-4">
       <div>
+        <div class="page-eyebrow">ADMIN / THÀNH VIÊN</div>
         <h3 class="fw-extrabold mb-0" style="font-weight: 800;">Quản Lý Thành Viên Nhóm</h3>
         <p class="text-muted small mb-0">Thêm, sửa, xóa mềm và phân công chức vụ cho các thành viên</p>
       </div>

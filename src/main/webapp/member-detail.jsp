@@ -6,211 +6,81 @@
     Account currentAcc = (session != null) ? (Account) session.getAttribute("userAccount") : null;
     boolean isOwner = (currentAcc != null && m != null && currentAcc.getMemberId() == m.getMemberId());
     boolean isAdminUser = (currentAcc != null && currentAcc.isAdmin());
-
     String avt = (m != null) ? m.getAvatar() : null;
     String avtUrl = null;
     if (avt != null && !avt.trim().isEmpty() && !"default-avatar.png".equals(avt)) {
-        if (avt.startsWith("http://") || avt.startsWith("https://")) {
-            avtUrl = avt;
-        } else {
-            avtUrl = request.getContextPath() + "/" + avt;
-        }
+        avtUrl = (avt.startsWith("http://") || avt.startsWith("https://")) ? avt : request.getContextPath() + "/" + avt;
     }
 %>
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chi Tiết Hồ Sơ - <%= m != null ? m.getFullName() : "Thành Viên" %></title>
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồ sơ thành viên · <%= m != null ? m.getFullName() : "WEB MVC TEAM" %></title>
+  <link rel="icon" type="image/svg+xml" href="<%= request.getContextPath() %>/assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
-
+  <link href="<%= request.getContextPath() %>/assets/css/app-theme.css?v=20261201-21" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #f0f4f9;
-      color: #1e293b;
-      min-height: 100vh;
-    }
-    .profile-card-3d {
-      background: #fff;
-      border-radius: 28px;
-      overflow: hidden;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 20px 45px rgba(0,0,0,0.06);
-    }
-    .profile-header-banner {
-      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #60a5fa 100%);
-      padding: 50px 30px;
-      text-align: center;
-      color: #fff;
-      position: relative;
-    }
-    .avatar-wrapper-lg {
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      margin: 0 auto 16px auto;
-      padding: 5px;
-      background: linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-    }
-    .avatar-img-lg {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 4px solid #fff;
-      background: #fff;
-    }
-    .info-card-box {
-      background: #f8fafc;
-      border-radius: 18px;
-      padding: 20px 24px;
-      border: 1px solid #edf2f7;
-      margin-bottom: 20px;
-    }
+    body.detail-page { background: linear-gradient(180deg, #F6FBFE 0%, #EAF6FC 100%); }
+    .detail-shell { width: min(1490px, calc(100% - 128px)); margin: 28px auto 56px; }
+    .detail-card { display: grid; grid-template-columns: 330px 1fr; overflow: hidden; background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 16px 36px rgba(7,59,92,.09); }
+    .detail-aside { padding: 38px 28px; color: #fff; background: linear-gradient(160deg, var(--navy), var(--primary)); }
+    .detail-avatar { width: 190px; height: 235px; margin: 0 auto 24px; overflow: hidden; border: 5px solid rgba(255,255,255,.82); border-radius: 12px; background: var(--light-blue); box-shadow: 0 12px 28px rgba(0,0,0,.2); }
+    .detail-avatar img, .detail-avatar > div { width: 100%; height: 100%; object-fit: cover; }
+    .detail-aside h1 { font-size: 27px; line-height: 1.2; letter-spacing: -.04em; }
+    .detail-role { display: inline-flex; padding: 6px 11px; color: var(--navy); background: #fff; border-radius: 999px; font-size: 12px; font-weight: 800; }
+    .detail-contact { margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.2); }
+    .detail-contact-row { display: flex; gap: 9px; align-items: flex-start; margin-bottom: 12px; color: rgba(255,255,255,.86); font-size: 13px; word-break: break-word; }
+    .detail-contact-row i { color: var(--sky); margin-top: 3px; }
+    .detail-body { padding: 38px 42px; }
+    .detail-body h2 { color: var(--navy); font-size: 24px; letter-spacing: -.03em; }
+    .detail-info { padding: 20px; margin-bottom: 18px; background: #F7FBFD; border: 1px solid var(--border); border-radius: 9px; }
+    .detail-info h3 { display: flex; align-items: center; gap: 8px; color: var(--primary); font-size: 15px; }
+    .detail-label { color: var(--muted); font-size: 12px; font-weight: 700; }
+    .detail-value { color: var(--text); font-weight: 600; }
+    @media (max-width: 800px) { .detail-card { grid-template-columns: 1fr; } .detail-aside { padding: 32px 22px; text-align: center; } .detail-contact-row { justify-content: center; text-align: left; } .detail-body { padding: 28px 20px; } }
   </style>
 </head>
-<body class="py-5">
-
-<div class="container">
-  <div class="row justify-content-center">
-    <div class="col-lg-8">
-      
-      <!-- Nút quay lại trang chủ -->
-      <div class="d-flex justify-content-between align-items-center mb-4">
-        <a href="HomeServlet" class="btn btn-white bg-white rounded-pill px-4 shadow-sm border fw-semibold text-secondary">
-          <i class="bi bi-arrow-left me-1"></i>Quay lại trang chủ
-        </a>
-        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-bold">
-          <i class="bi bi-shield-check me-1"></i>Mô hình MVC
-        </span>
-      </div>
-
-      <% if (error != null) { %>
-        <div class="alert alert-danger shadow-sm rounded-4 mb-4">
-          <i class="bi bi-exclamation-triangle-fill me-2"></i><%= error %>
-        </div>
-      <% } else if (m != null) { %>
-        <div class="profile-card-3d">
-          
-          <!-- Banner đỉnh đầu profile -->
-          <div class="profile-header-banner">
-            <div class="avatar-wrapper-lg">
-              <% if (avtUrl != null) { %>
-                <img src="<%= avtUrl %>" alt="<%= m.getFullName() %>" class="avatar-img-lg" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'avatar-img-lg d-flex align-items-center justify-content-center bg-light text-primary fs-1 fw-bold\'>' + '<%= m.getFullName().substring(0, 1) %>' + '</div>';">
-              <% } else { %>
-                <div class="avatar-img-lg d-flex align-items-center justify-content-center bg-light text-primary fs-1 fw-bold">
-                  <%= m.getFullName().substring(0, 1) %>
-                </div>
-              <% } %>
-            </div>
-
-            <h2 class="fw-extrabold text-white mb-2" style="font-weight: 800;"><%= m.getFullName() %></h2>
-            <span class="badge bg-white text-primary px-3 py-1.5 rounded-pill fw-bold shadow-sm" style="font-size: 13px;">
-              <i class="bi bi-stars me-1 text-warning"></i><%= m.getPosition() %>
-            </span>
+<body class="detail-page">
+  <%@ include file="common/navbar.jsp" %>
+  <section class="detail-hero"><div class="detail-hero-content"><span>THÀNH VIÊN</span><h1>Chi tiết thành viên</h1></div></section>
+  <main class="detail-shell">
+    <div class="detail-breadcrumb"><a href="HomeServlet">Trang chủ</a><span class="mx-2">/</span><span>Thành viên</span><span class="mx-2">/</span><strong><%= m != null ? m.getFullName() : "Chi tiết" %></strong></div>
+    <% if (error != null) { %>
+      <div class="alert alert-danger mb-4"><i class="bi bi-exclamation-triangle-fill me-2"></i><%= error %></div>
+    <% } else if (m != null) { %>
+      <article class="detail-card">
+        <aside class="detail-aside">
+          <div class="detail-avatar">
+            <% if (avtUrl != null) { %>
+              <img src="<%= avtUrl %>" alt="<%= m.getFullName() %>">
+            <% } else { %>
+              <div class="d-flex align-items-center justify-content-center text-primary fs-1 fw-bold"><%= m.getFullName().substring(0, 1) %></div>
+            <% } %>
           </div>
-
-          <!-- Thân hồ sơ -->
-          <div class="p-4 p-md-5">
-            
-            <!-- Chuyên môn & Kỹ năng -->
-            <div class="info-card-box">
-              <h5 class="fw-bold text-primary mb-3">
-                <i class="bi bi-briefcase-fill me-2"></i>Công Việc & Chuyên Môn
-              </h5>
-              <div class="row g-3">
-                <div class="col-sm-4 text-muted small fw-semibold">Công việc đảm nhận:</div>
-                <div class="col-sm-8 fw-bold text-dark"><%= m.getJobRole() %></div>
-                <div class="col-sm-4 text-muted small fw-semibold">Giới thiệu bản thân:</div>
-                <div class="col-sm-8 text-secondary">
-                  <%= (m.getBio() != null && !m.getBio().isEmpty()) ? m.getBio() : "Thành viên tích cực tham gia phát triển dự án nhóm Web MVC." %>
-                </div>
-              </div>
-            </div>
-
-            <!-- Thông tin liên lạc -->
-            <div class="info-card-box">
-              <h5 class="fw-bold text-primary mb-3">
-                <i class="bi bi-geo-alt-fill me-2"></i>Thông Tin Liên Lạc & Quyền Riêng Tư
-              </h5>
-              <div class="row g-3">
-                <div class="col-sm-4 text-muted small fw-semibold">Địa chỉ liên hệ:</div>
-                <div class="col-sm-8 fw-bold text-dark"><%= (m.getAddress() != null && !m.getAddress().isEmpty()) ? m.getAddress() : "Đà Nẵng" %></div>
-
-                <div class="col-sm-4 text-muted small fw-semibold">Email:</div>
-                <div class="col-sm-8">
-                  <% if ("[Riêng tư]".equals(m.getEmail())) { %>
-                    <span class="badge bg-secondary-subtle text-secondary"><i class="bi bi-lock-fill me-1"></i>Riêng tư (Chỉ hiển thị cho chính chủ và Quản trị viên)</span>
-                  <% } else if ("[Chỉ thành viên nhóm]".equals(m.getEmail())) { %>
-                    <span class="badge bg-info-subtle text-info"><i class="bi bi-people-fill me-1"></i>Nội bộ nhóm (Vui lòng đăng nhập để xem)</span>
-                  <% } else if (m.getEmail() != null && !m.getEmail().isEmpty()) { %>
-                    <a href="mailto:<%= m.getEmail() %>" class="text-decoration-none fw-bold text-primary"><%= m.getEmail() %></a>
-                    <% if ("PUBLIC".equalsIgnoreCase(m.getEmailPrivacy())) { %>
-                      <span class="badge bg-success-subtle text-success ms-2">Công khai</span>
-                    <% } else if ("MEMBERS".equalsIgnoreCase(m.getEmailPrivacy())) { %>
-                      <span class="badge bg-info-subtle text-info ms-2">Nội bộ</span>
-                    <% } %>
-                  <% } else { %>
-                    <span class="text-muted">Chưa cập nhật</span>
-                  <% } %>
-                </div>
-
-                <div class="col-sm-4 text-muted small fw-semibold">Số điện thoại:</div>
-                <div class="col-sm-8">
-                  <% if ("[Riêng tư]".equals(m.getPhone())) { %>
-                    <span class="badge bg-secondary-subtle text-secondary"><i class="bi bi-lock-fill me-1"></i>Riêng tư (Chỉ hiển thị cho chính chủ và Quản trị viên)</span>
-                  <% } else if ("[Chỉ thành viên nhóm]".equals(m.getPhone())) { %>
-                    <span class="badge bg-info-subtle text-info"><i class="bi bi-people-fill me-1"></i>Nội bộ nhóm (Vui lòng đăng nhập để xem)</span>
-                  <% } else if (m.getPhone() != null && !m.getPhone().isEmpty()) { %>
-                    <span class="fw-bold text-dark"><%= m.getPhone() %></span>
-                    <% if ("PUBLIC".equalsIgnoreCase(m.getPhonePrivacy())) { %>
-                      <span class="badge bg-success-subtle text-success ms-2">Công khai</span>
-                    <% } else if ("MEMBERS".equalsIgnoreCase(m.getPhonePrivacy())) { %>
-                      <span class="badge bg-info-subtle text-info ms-2">Nội bộ</span>
-                    <% } %>
-                  <% } else { %>
-                    <span class="text-muted">Chưa cập nhật</span>
-                  <% } %>
-                </div>
-              </div>
-            </div>
-
-            <!-- Nút chỉnh sửa nếu là chính chủ hoặc Admin -->
-            <div class="d-flex justify-content-between align-items-center pt-3 border-top">
-              <a href="HomeServlet" class="btn btn-outline-secondary rounded-pill px-4">
-                <i class="bi bi-arrow-left me-1"></i>Trang chủ
-              </a>
-              <div>
-                <% if (isOwner) { %>
-                  <a href="ProfileServlet" class="btn btn-warning rounded-pill px-4 fw-bold shadow-sm me-2">
-                    <i class="bi bi-pencil-square me-1"></i>Cập nhật hồ sơ của tôi
-                  </a>
-                <% } %>
-                <% if (isAdminUser) { %>
-                  <a href="AdminMemberServlet?action=edit&id=<%= m.getMemberId() %>" class="btn btn-danger rounded-pill px-4 fw-bold shadow-sm">
-                    <i class="bi bi-gear-fill me-1"></i>Chỉnh sửa (Admin)
-                  </a>
-                <% } %>
-              </div>
-            </div>
-
+          <div class="page-eyebrow text-white-50">MEMBER PROFILE</div>
+          <h1 class="fw-bold mb-3"><%= m.getFullName() %></h1>
+          <span class="detail-role"><i class="bi bi-person-badge me-1"></i><%= m.getPosition() %></span>
+          <div class="detail-contact">
+            <% if (m.getAddress() != null && !m.getAddress().isEmpty()) { %><div class="detail-contact-row"><i class="bi bi-geo-alt-fill"></i><span><%= m.getAddress() %></span></div><% } %>
+            <% if ("[Riêng tư]".equals(m.getEmail()) || "[Chỉ thành viên nhóm]".equals(m.getEmail())) { %><div class="detail-contact-row"><i class="bi bi-envelope-lock"></i><span>Thông tin email được giới hạn quyền xem.</span></div><% } else if (m.getEmail() != null && !m.getEmail().isEmpty()) { %><div class="detail-contact-row"><i class="bi bi-envelope-fill"></i><a class="text-white text-decoration-none" href="mailto:<%= m.getEmail() %>"><%= m.getEmail() %></a></div><% } %>
+            <% if ("[Riêng tư]".equals(m.getPhone()) || "[Chỉ thành viên nhóm]".equals(m.getPhone())) { %><div class="detail-contact-row"><i class="bi bi-telephone-lock"></i><span>Thông tin điện thoại được giới hạn quyền xem.</span></div><% } else if (m.getPhone() != null && !m.getPhone().isEmpty()) { %><div class="detail-contact-row"><i class="bi bi-telephone-fill"></i><span><%= m.getPhone() %></span></div><% } %>
           </div>
-        </div>
-      <% } %>
-
-    </div>
-  </div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        </aside>
+        <section class="detail-body">
+          <div class="d-flex justify-content-between align-items-start gap-3 mb-4"><div><div class="page-eyebrow">WEB MVC TEAM</div><h2 class="fw-bold mb-1">Hồ sơ chuyên môn</h2><p class="text-secondary mb-0">Thông tin được hiển thị theo quyền riêng tư của thành viên.</p></div><a href="HomeServlet#member-section" class="btn btn-outline-primary btn-sm"><i class="bi bi-arrow-left me-1"></i>Danh sách</a></div>
+          <div class="detail-info"><h3><i class="bi bi-briefcase-fill"></i>Công việc phụ trách</h3><p class="detail-value mb-0"><%= m.getJobRole() != null && !m.getJobRole().isEmpty() ? m.getJobRole() : "Chưa cập nhật" %></p></div>
+          <div class="detail-info"><h3><i class="bi bi-person-lines-fill"></i>Giới thiệu bản thân</h3><p class="mb-0 text-secondary"><%= m.getBio() != null && !m.getBio().isEmpty() ? m.getBio() : "Thành viên tích cực tham gia phát triển dự án nhóm Web MVC." %></p></div>
+          <div class="detail-info"><h3><i class="bi bi-shield-check"></i>Quyền riêng tư</h3><div class="row g-3"><div class="col-sm-6"><div class="detail-label">Email</div><div class="detail-value"><%= "PUBLIC".equalsIgnoreCase(m.getEmailPrivacy()) ? "Công khai" : ("MEMBERS".equalsIgnoreCase(m.getEmailPrivacy()) ? "Thành viên nhóm" : "Riêng tư") %></div></div><div class="col-sm-6"><div class="detail-label">Số điện thoại</div><div class="detail-value"><%= "PUBLIC".equalsIgnoreCase(m.getPhonePrivacy()) ? "Công khai" : ("MEMBERS".equalsIgnoreCase(m.getPhonePrivacy()) ? "Thành viên nhóm" : "Riêng tư") %></div></div></div></div>
+          <div class="d-flex flex-wrap gap-2 pt-2 border-top"><a href="HomeServlet" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Trang chủ</a><% if (isOwner) { %><a href="ProfileServlet" class="btn btn-warning"><i class="bi bi-pencil-square me-1"></i>Cập nhật hồ sơ</a><% } %><% if (isAdminUser) { %><a href="AdminMemberServlet?action=edit&id=<%= m.getMemberId() %>" class="btn btn-danger"><i class="bi bi-gear me-1"></i>Chỉnh sửa (Admin)</a><% } %></div>
+        </section>
+      </article>
+    <% } %>
+  </main>
+  <footer class="site-footer text-light"><div class="detail-shell mb-0"><strong>WEB MVC TEAM</strong><span class="ms-4">Trường Đại học Bách khoa – Đại học Đà Nẵng · Khoa Công nghệ Thông tin</span><span class="float-end">© 2026</span></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
